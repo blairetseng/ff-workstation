@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自由自在｜制式作業台 v80</title>
+<title>自由自在｜制式作業台 v81</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -646,7 +646,7 @@
   <div style="background:#fff; border:1px solid #d8d6d0; padding:48px 56px; text-align:center; max-width:380px; width:90%;">
     <div style="font-family:'Noto Serif TC',serif; font-size:12px; letter-spacing:0.3em; color:#6b6b6b; margin-bottom:8px;">自由自在</div>
     <div style="font-family:'Noto Serif TC',serif; font-size:24px; font-weight:700; margin-bottom:4px;">制式作業台</div>
-    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v80</div>
+    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v81</div>
     <button id="googleSignInBtn" onclick="signInWithGoogle()" style="width:100%; padding:13px; background:#1a1a1a; color:#fff; border:none; cursor:pointer; font-size:14px; font-family:'Noto Sans TC',sans-serif; letter-spacing:0.05em; display:flex; align-items:center; justify-content:center; gap:10px;">
       <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
       以 Google 帳號登入
@@ -675,7 +675,7 @@
     <div class="sidebar-foot">
       表單設計與流程標準化<br>
       委刊單・零用金請款單・財務報表<br>
-      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v80</span>
+      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v81</span>
       <div id="userInfoBar" style="margin-top:10px; padding-top:10px; border-top:1px solid #3a3a3a; display:none;">
         <div id="userEmail" style="font-size:11px; color:#9a9a9a; word-break:break-all; margin-bottom:6px;"></div>
         <button onclick="signOut()" style="background:transparent; border:1px solid #555; color:#c9c9c9; font-size:11px; padding:3px 10px; cursor:pointer; border-radius:2px; width:100%;">登出</button>
@@ -2536,7 +2536,7 @@
   document.getElementById('reportMonth').addEventListener('change', renderIpReport);
 
   
-// ── v80 簡少年 YT 分潤：方案A（2026-09-02 Blaire 裁定）────────────────
+// ── v81 簡少年 YT 分潤：方案A（2026-09-02 Blaire 裁定）────────────────
 // 分界線＝2026年6月。之後走未稅口徑（差額＝未稅分配−9,000）；
 // 之前依「撥款凍結原則」沿用已發報表數字，不重算、不追討。
 // 1-5月數字取自已發給簡少年的月報表PDF（未稅TWD，負值＝自簡少年扣除）。
@@ -2549,10 +2549,17 @@ function _monthIdx(m){
   const g = /(\d{4})年(\d{1,2})月/.exec(m || '');
   return g ? (Number(g[1]) * 12 + Number(g[2])) : 0;
 }
+// 資料不足判斷：分界線之後、非凍結月，且查無有效後台收益
+function jianYtMissing(month, ytm){
+  if (JIAN_SETTLED_YT[month] !== undefined) return false;
+  if (_monthIdx(month) < JIAN_UNTAX_FROM) return false;
+  return !ytm || !(Number(ytm.usd) > 0);
+}
 // 回傳該月簡少年的 YT 分潤 TWD（未稅）
 function jianYtTwd(month, ytm){
   if (JIAN_SETTLED_YT[month] !== undefined) return JIAN_SETTLED_YT[month];
   if (!ytm) return 0;
+  if (jianYtMissing(month, ytm)) return 0; // v81 防呆：缺明細不以0計算
   const idx = _monthIdx(month);
   // ytm.usd 兩條路徑都是含稅：override存實收原值、公式路徑為含稅分配
   const usd = (idx >= JIAN_UNTAX_FROM) ? (ytm.usd / 1.05) : ytm.usd;
@@ -2795,6 +2802,22 @@ function ytFigureFor(ip, month){
           <div class="kv-row"><div class="k">本月匯率</div><div class="v">${fmt(rate,3)}</div></div>
           <div class="kv-row total"><div class="k">YT分潤（TWD）</div><div class="v">${fmt(ytShare,0)}</div></div>
         `;
+        if (typeof jianYtMissing === 'function' && jianYtMissing(month, yt)) {
+          const _oldInput = ytPanel.querySelector('input');
+          const _warn = document.createElement('div');
+          _warn.className = 'kv-row';
+          _warn.style.cssText = 'background:#FCEBEA;border-left:3px solid #C03E3C;';
+          _warn.innerHTML = '<div class="k" style="color:#8C2E2C;">\u26A0 \u672C\u6708\u5404IP YT\u5F8C\u53F0\u660E\u7D30\u672A\u767B\u8A18<small>\u7121\u6CD5\u8A08\u7B97\u4F54\u6BD4\uFF0C\u672C\u6708\u6578\u5B57\u4E0D\u53EF\u63A1\u7528</small></div><div class="v" style="color:#8C2E2C;">\u8CC7\u6599\u4E0D\u8DB3</div>';
+          const _row = document.createElement('div');
+          _row.className = 'kv-row';
+          _row.innerHTML = '<div class="k">\u5BE6\u969B\u5165\u5E33\u91D1\u984D\uFF08USD\uFF09\uFF0C\u5982\u6709\u8ACB\u586B\u5BEB<small>\u6216\u81F3\u300CYT\u71DF\u6536\u7E3D\u89BD\u300D\u767B\u8A18\u5404IP\u5F8C\u53F0\u660E\u7D30</small></div>';
+          const _v = document.createElement('div'); _v.className = 'v';
+          if (_oldInput) _v.appendChild(_oldInput);
+          _row.appendChild(_v);
+          ytPanel.innerHTML = '';
+          ytPanel.appendChild(_warn);
+          ytPanel.appendChild(_row);
+        }
         const ytUsdInput = document.getElementById('ytActualUsdInput');
         if(ytUsdInput) ytUsdInput.addEventListener('change', (e)=>{
           const val = e.target.value;
@@ -4304,7 +4327,7 @@ function ytFigureFor(ip, month){
     _toastTimer = setTimeout(()=>{ t.style.display='none'; }, ok ? 1500 : 5000);
   }
   
-// v80 授權閘門：白名單外的帳號不得進入作業台
+// v81 授權閘門：白名單外的帳號不得進入作業台
 async function ffCheckAllowed(email){
   try{
     const { data, error } = await _sb.from('ff_user_roles').select('email');
@@ -5065,7 +5088,7 @@ function showLoginScreen(){
   // ===== 自訂區間查詢 =====
   function yymmLabel(yymm){ return '20'+yymm.slice(0,2)+'年'+parseInt(yymm.slice(2),10)+'月'; }
   
-// ── v80 考核期間預設鈕（H1=4–9月、H2=10–3月跨年）────────────
+// ── v81 考核期間預設鈕（H1=4–9月、H2=10–3月跨年）────────────
 // 曆年篩選器完全不動；這裡只是換一個加總窗。
 // YYMM 字串排序天然支援跨年（2510→2603 即一段連續區間）。
 function setAssessPeriod(which){
@@ -5815,7 +5838,7 @@ function initRangeQuery(){
     return {subtotal, tax, total: subtotal+tax};
   }
 
-  function renderOrders(){ if(!document.getElementById('orderBody')) return;  // v80：委刊單頁面已移除（Blaire指示：改由夥伴手動填寫）
+  function renderOrders(){ if(!document.getElementById('orderBody')) return;  // v81：委刊單頁面已移除（Blaire指示：改由夥伴手動填寫）
     const filterSel = document.getElementById('orderStatusFilter');
     const filterVal = filterSel.value;
     const body = document.getElementById('orderBody');
