@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自由自在｜制式作業台 v84</title>
+<title>自由自在｜制式作業台 v85</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -646,7 +646,7 @@
   <div style="background:#fff; border:1px solid #d8d6d0; padding:48px 56px; text-align:center; max-width:380px; width:90%;">
     <div style="font-family:'Noto Serif TC',serif; font-size:12px; letter-spacing:0.3em; color:#6b6b6b; margin-bottom:8px;">自由自在</div>
     <div style="font-family:'Noto Serif TC',serif; font-size:24px; font-weight:700; margin-bottom:4px;">制式作業台</div>
-    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v84</div>
+    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v85</div>
     <button id="googleSignInBtn" onclick="signInWithGoogle()" style="width:100%; padding:13px; background:#1a1a1a; color:#fff; border:none; cursor:pointer; font-size:14px; font-family:'Noto Sans TC',sans-serif; letter-spacing:0.05em; display:flex; align-items:center; justify-content:center; gap:10px;">
       <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
       以 Google 帳號登入
@@ -675,7 +675,7 @@
     <div class="sidebar-foot">
       表單設計與流程標準化<br>
       委刊單・零用金請款單・財務報表<br>
-      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v84</span>
+      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v85</span>
       <div id="userInfoBar" style="margin-top:10px; padding-top:10px; border-top:1px solid #3a3a3a; display:none;">
         <div id="userEmail" style="font-size:11px; color:#9a9a9a; word-break:break-all; margin-bottom:6px;"></div>
         <button onclick="signOut()" style="background:transparent; border:1px solid #555; color:#c9c9c9; font-size:11px; padding:3px 10px; cursor:pointer; border-radius:2px; width:100%;">登出</button>
@@ -1334,7 +1334,7 @@
       </div>
 
       <div class="demo-banner">
-        ⚠ 此表彙總模組03、04的真實資料自動計算，包含「公司留存毛利」欄位（營收扣除成本與應付IP後的毛利概估，非最終淨利潤，未扣其他公司費用）。
+        ⚠ 此表彙總模組03、04的真實資料自動計算，包含「公司留存毛利」欄位（營收扣除成本與應付IP後的毛利概估，非最終淨利潤，未扣其他公司費用）。<br><strong>⚠ 蝌蚪老師欄為分潤毛額，未扣除孵化團隊運營費（60,000/月×2024.8–2026.4，合計1,260,000）。實際應撥款金額請以「IP收入月報 → 蝌蚪老師 → 總覽」的「尚未撥款餘額」為準。</strong>
       </div>
 
       <section>
@@ -1349,7 +1349,7 @@
               <tr>
                 <th class="text-col">月份</th>
                 <th>簡少年應付(含稅)</th>
-                <th>蝌蚪老師應付(含稅)</th>
+                <th>蝌蚪老師應付(含稅)<br><small style="font-weight:400;opacity:.7">未扣運營費</small></th>
                 <th>小M應付(含稅)</th>
                 <th>冰蹦拉應付(含稅)</th>
                 <th>全公司應付IP總額</th>
@@ -2541,6 +2541,11 @@
 // 之前依「撥款凍結原則」沿用已發報表數字，不重算、不追討。
 // 1-5月數字取自已發給簡少年的月報表PDF（未稅TWD，負值＝自簡少年扣除）。
 const JIAN_SETTLED_YT = {
+  // v85 已撥款凍結（2024/12–2025/12，依已出具報表數字，不因匯損回溯調整）
+  '2024年12月': -340, '2025年1月': -37047, '2025年2月': -35390, '2025年3月': -34325,
+  '2025年4月': -29069, '2025年5月': 103, '2025年6月': 8603, '2025年7月': 6491,
+  '2025年8月': 6058, '2025年9月': 5046, '2025年10月': -3150, '2025年11月': 10141,
+  '2025年12月': 28674,
   '2026年1月': -17440, '2026年2月': -16548, '2026年3月': -16146,
   '2026年4月': -43025, '2026年5月': -32360, '2026年6月': -32191,
   '2026年7月': -14752
@@ -2586,7 +2591,7 @@ function ytFigureFor(ip, month){
     // 優先順序②：蝌蚪老師專屬的歷史TWD年度彙總覆蓋（尚未拆分到月的舊資料）
     if(ip==='蝌蚪老師'){
       const actual = ytActualTwdForMonth(month);
-      if(actual.isActual){
+      if(actual.isActual && !actual.isYearlyAvg){ // v85: 年度平均攤停用，改走逐月公式（一律扣0.6匯損）
         return {usd: formulaUsd, twd: actual.value, rate: c.rate, isActual:true, isYearlyAvg: !!actual.isYearlyAvg};
       }
     }
@@ -4059,7 +4064,7 @@ function ytFigureFor(ip, month){
     // 四IP「已對帳結案期間」累計未稅所得基準——僅涵蓋至 cutoff（2026年6月，已與權威Excel/PDF逐筆對帳完成之期間）。
     // cutoff 之後的新案屬正常業務成長，不列入測試，避免每談成新案就誤報（狼來了效應）。對帳完成新期間後，更新cutoff與基準值。
     cutoff: {year:2026, month:6},
-    ipIncome: {'簡少年':4286604, '蝌蚪老師':853762, '蕭小M':77125, '冰蹦拉':3215520},  // 至2026年6月（2026-08-28：六月回復大表基準backend 8,523.16；沿革見changelog）
+    ipIncome: {'簡少年':4286604, '蝌蚪老師':850432, '蕭小M':77125, '冰蹦拉':3215520},  // 至2026年6月（2026-08-28：六月回復大表基準backend 8,523.16；沿革見changelog）
     tolerance: 3,
   };
   function monthLeqCutoff(mLabel){
