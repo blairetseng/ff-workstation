@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自由自在｜制式作業台 v85</title>
+<title>自由自在｜制式作業台 v87</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -646,7 +646,7 @@
   <div style="background:#fff; border:1px solid #d8d6d0; padding:48px 56px; text-align:center; max-width:380px; width:90%;">
     <div style="font-family:'Noto Serif TC',serif; font-size:12px; letter-spacing:0.3em; color:#6b6b6b; margin-bottom:8px;">自由自在</div>
     <div style="font-family:'Noto Serif TC',serif; font-size:24px; font-weight:700; margin-bottom:4px;">制式作業台</div>
-    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v85</div>
+    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v87</div>
     <button id="googleSignInBtn" onclick="signInWithGoogle()" style="width:100%; padding:13px; background:#1a1a1a; color:#fff; border:none; cursor:pointer; font-size:14px; font-family:'Noto Sans TC',sans-serif; letter-spacing:0.05em; display:flex; align-items:center; justify-content:center; gap:10px;">
       <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
       以 Google 帳號登入
@@ -675,7 +675,7 @@
     <div class="sidebar-foot">
       表單設計與流程標準化<br>
       委刊單・零用金請款單・財務報表<br>
-      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v85</span>
+      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v87</span>
       <div id="userInfoBar" style="margin-top:10px; padding-top:10px; border-top:1px solid #3a3a3a; display:none;">
         <div id="userEmail" style="font-size:11px; color:#9a9a9a; word-break:break-all; margin-bottom:6px;"></div>
         <button onclick="signOut()" style="background:transparent; border:1px solid #555; color:#c9c9c9; font-size:11px; padding:3px 10px; cursor:pointer; border-radius:2px; width:100%;">登出</button>
@@ -2655,14 +2655,22 @@ function ytFigureFor(ip, month){
     rules.forEach(r=>{ if(r.from <= ym) hit = r; });
     return hit;
   }
+  // v87：訂金+尾款的未稅總額。untaxedAmount 一旦填寫，就已經是「訂金+尾款」的未稅合計
+  // （成本表進項表即如此登錄，例：2611-03 新普利 訂金140,000+尾款140,000=未稅280,000），
+  // 不可再把尾款加一次。僅在沒有 untaxedAmount、base 退回訂金含稅時才補尾款。
+  function fullUntaxed(p){
+    const hasU = (p.untaxedAmount!=null && p.untaxedAmount!=='');
+    const base = hasU ? (+p.untaxedAmount||0) : (+p.amount1||0);
+    return base + ((!hasU && p.paymentMethod==='訂金+尾款') ? (+p.amount2||0)/1.05 : 0);
+  }
+
   function calcProjRow(ip, p){
     // 手動覆蓋優先：有些案子是議定金額，不是照固定比例算
     const shareOv = getOverride(shareOverrides, p);
     if(shareOv !== undefined && shareOv !== null && shareOv !== ''){
       return {share: parseFloat(shareOv), note:'人工議定金額（手動覆蓋）', isOverride:true};
     }
-    const baseAmt = (p.untaxedAmount!=null && p.untaxedAmount!=='') ? p.untaxedAmount : (p.amount1||0);
-    const amt = baseAmt + (p.paymentMethod==='訂金+尾款' ? (p.amount2||0)/1.05 : 0);
+    const amt = fullUntaxed(p); // v87：改用 fullUntaxed，修正訂金+尾款未稅重複加計
   // v84 製作成本（道具等臨時採購）：四位IP皆「先扣成本再分」；
   // 同編號拆多列時，成本只扣在金額最大的那一列，避免重複扣除。
   const _sib = (projectRegistry||[]).filter(x => x.code === p.code);
@@ -2909,6 +2917,7 @@ function ytFigureFor(ip, month){
     }
 
     // summary
+    ytShare = Math.round(ytShare); // v86：YT分潤逐月四捨五入後再加總，與對外對帳表口徑一致（原為加總後才進位，會差1元）
     const untax = projSubtotal + ytShare;
     const tax = untax * 0.05;
     const total = untax + tax;
@@ -4064,7 +4073,7 @@ function ytFigureFor(ip, month){
     // 四IP「已對帳結案期間」累計未稅所得基準——僅涵蓋至 cutoff（2026年6月，已與權威Excel/PDF逐筆對帳完成之期間）。
     // cutoff 之後的新案屬正常業務成長，不列入測試，避免每談成新案就誤報（狼來了效應）。對帳完成新期間後，更新cutoff與基準值。
     cutoff: {year:2026, month:6},
-    ipIncome: {'簡少年':4286604, '蝌蚪老師':850432, '蕭小M':77125, '冰蹦拉':3215520},  // 至2026年6月（2026-08-28：六月回復大表基準backend 8,523.16；沿革見changelog）
+    ipIncome: {'簡少年':4286796, '蝌蚪老師':850290, '蕭小M':77125, '冰蹦拉':3215520},  // 至2026年6月（2026-12-13 v86重設：v85改YT為逐月公式一律扣0.6匯損＋已撥款凍結，連帶變動cutoff前YT；商案側已與成本表三次逐筆對帳相符。前基準簡4,286,604／蝌850,432為2026-08-28設定）
     tolerance: 3,
   };
   function monthLeqCutoff(mLabel){
@@ -4085,7 +4094,17 @@ function ytFigureFor(ip, month){
         financeAllMonths().filter(monthLeqCutoff).forEach(m=>{ untax += ipMonthTotal(ip,m).untax; });
         const base = TEST_BASELINE.ipIncome[ip];
         if(Math.abs(Math.round(untax)-base) <= TEST_BASELINE.tolerance) pass('『'+ip+'』對帳期間累計所得（至'+cutLabel+'）= '+base.toLocaleString());
-        else fail('『'+ip+'』對帳期間累計所得（至'+cutLabel+'）', '基準'+base.toLocaleString()+'，現值'+Math.round(untax).toLocaleString()+'（差'+(Math.round(untax)-base).toLocaleString()+'）——若差額來自cutoff前案件被修改，請查變更紀錄');
+        else {
+          // v86：拆出商案／YT，讓下次飄移能一眼看出是哪一側動的
+          let dealSum=0, ytSum=0;
+          financeAllMonths().filter(monthLeqCutoff).forEach(m=>{
+            const t = ipMonthTotal(ip,m); dealSum += (t.projSubtotal||0); ytSum += (t.ytShare||0);
+          });
+          fail('『'+ip+'』對帳期間累計所得（至'+cutLabel+'）',
+            '基準'+base.toLocaleString()+'，現值'+Math.round(untax).toLocaleString()+
+            '（差'+(Math.round(untax)-base).toLocaleString()+'）｜拆解：商案'+Math.round(dealSum).toLocaleString()+
+            '＋YT'+Math.round(ytSum).toLocaleString()+'——商案側請查變更紀錄與成本表，YT側請查YT明細與匯率口徑');
+        }
       });
     }catch(e){ fail('IP累計所得計算', e.message); }
 
@@ -4445,8 +4464,7 @@ function showLoginScreen(){
       return s + (c.share||0);
     }, 0);
     const clientTotal = rows.reduce((s,r)=>{
-      const untaxed = (r.untaxedAmount!=null && r.untaxedAmount!=='') ? r.untaxedAmount : (r.amount1||0);
-      return s + untaxed + (r.paymentMethod==='訂金+尾款' ? (r.amount2||0)/1.05 : 0);
+      return s + fullUntaxed(r); // v87：修正訂金+尾款未稅重複加計
     }, 0);
 
     let ytShare = 0, ytBackendTwd = 0;
@@ -4464,6 +4482,7 @@ function showLoginScreen(){
       ytShare += bolaBonusFor(month).reduce((s,b)=>s+b.amt, 0);
     }
 
+    ytShare = Math.round(ytShare); // v86：YT分潤逐月四捨五入後再加總，與對外對帳表口徑一致（原為加總後才進位，會差1元）
     const untax = projSubtotal + ytShare;
     const tax = untax * 0.05;
     const total = untax + tax;
@@ -4694,6 +4713,12 @@ function showLoginScreen(){
   ];
 
   let projectRegistry = [];
+  // v86：記錄「本頁已知存在過」的編號。雲端有、本機沒有 → 若曾出現在 knownCodes，
+  // 代表是本頁刻意刪除／改編號，不得併回；沒出現過才是其他分頁新增，才併回。
+  let knownProjectCodes = new Set();
+  function refreshKnownProjectCodes(){
+    knownProjectCodes = new Set(projectRegistry.map(p=>p.code).filter(Boolean));
+  }
 
   // ===== 版本化資料遷移：對雲端儲存中的 projectRegistry 套用一次性修正 =====
   // 每個版本只執行一次（已執行版本記錄於 projectregistry:migrations），不會蓋掉使用者日後的手動修改
@@ -5014,6 +5039,7 @@ function showLoginScreen(){
       projectRegistry = JSON.parse(JSON.stringify(REAL_PROJECT_HISTORY));
     }
     await runDataMigrations();
+    refreshKnownProjectCodes(); // v86
     renderProjectRegistry();
   }
   async function saveProjectRegistry(){
@@ -5025,13 +5051,18 @@ function showLoginScreen(){
           const cloud = JSON.parse(r.value);
           const localCodes = new Set(projectRegistry.map(p=>p.code));
           let merged = 0;
+          let skipped = 0;
           cloud.forEach(cp=>{
-            if(cp.code && !localCodes.has(cp.code)){ projectRegistry.push(cp); merged++; }
+            if(!cp.code || localCodes.has(cp.code)) return;
+            if(knownProjectCodes.has(cp.code)){ skipped++; return; } // v86：本頁刪除／改號，不得復活
+            projectRegistry.push(cp); merged++;
           });
           if(merged>0) console.warn('saveProjectRegistry 併回其他分頁新增的專案 '+merged+' 筆');
+          if(skipped>0) console.warn('saveProjectRegistry 已尊重本頁刪除／改號 '+skipped+' 筆（v86修正）');
         }
       }catch(e){ /* 雲端尚無資料或讀取失敗，直接存本機版 */ }
       await window.storage.set('projectregistry:data-v2', JSON.stringify(projectRegistry), true);
+      refreshKnownProjectCodes(); // v86：存檔成功後更新基準集合
       showSaveToast(true);
     }
     catch(e){ console.error('儲存失敗', e); showSaveToast(false); }
@@ -5067,7 +5098,15 @@ function showLoginScreen(){
     renderProjectRegistry(); saveProjectRegistry();
   }
 
+  // v87 年度指定表：跨年個案「編號不改、只改歸屬年度」。
+  // 年度一律以成本表的進項表分頁為準，不看編號前兩碼。新增跨年案時在此加一行即可。
+  const PROJECT_YEAR_OVERRIDE = {
+    '2701-01': 2026,  // 3M 百利菜瓜布：合作/發票 2026-12-18，列於「2026進項表」
+    '2612-02': 2027,  // Myvideo × BBC：列於「2027進項表」（Blaire 2026-12-23指示）
+  };
   function getProjectYear(p){
+    const ovY = PROJECT_YEAR_OVERRIDE[p.code||''];
+    if(ovY) return ovY;
     const codeMatch = (p.code||'').match(/^(\d{2})\d{2}-/);
     if(codeMatch){
       const y = 2000 + parseInt(codeMatch[1]);
@@ -5505,8 +5544,7 @@ function initRangeQuery(){
         const y = 2000 + parseInt(ym.slice(0,2)), m = parseInt(ym.slice(2,4));
         if(m !== targetMonth) return;
         if(p.type==='品牌商品' || /-YTL$|^KE-FEE/.test(p.code||'')) return;  // v75：品牌商品/頻道補入/運營費不列本頁
-        const untaxed = (p.untaxedAmount!=null && p.untaxedAmount!=='') ? p.untaxedAmount : (p.amount1||0);
-        const amt = untaxed + (p.paymentMethod==='訂金+尾款' ? (p.amount2||0)/1.05 : 0);
+        const amt = fullUntaxed(p); // v87：修正訂金+尾款未稅重複加計
         if(!byYear[y]) byYear[y] = {count:0, total:0, cats:{}, ips:{}};
         byYear[y].count++;
         byYear[y].total += amt;
@@ -6076,7 +6114,9 @@ function initRangeQuery(){
       const allYears = [...new Set([...projectYears, ...ytYears])].sort((a,b)=>b-a);
       if(yearSel && !yearSel.dataset.bound){
         yearSel.innerHTML = allYears.map(y=>`<option value="${y}">${y}年</option>`).join('');
-        yearSel.value = allYears[0];
+        // v87：預設當年度。原本取 allYears[0]（最大年度），一登明年的案子整頁就跳到明年看似全空
+        const _nowY = new Date().getFullYear();
+        yearSel.value = allYears.includes(_nowY) ? _nowY : allYears[0];
         yearSel.addEventListener('change', renderCompanyOverview);
         yearSel.dataset.bound = '1';
       }
