@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自由自在｜制式作業台 v89</title>
+<title>自由自在｜制式作業台 v92</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -646,7 +646,7 @@
   <div style="background:#fff; border:1px solid #d8d6d0; padding:48px 56px; text-align:center; max-width:380px; width:90%;">
     <div style="font-family:'Noto Serif TC',serif; font-size:12px; letter-spacing:0.3em; color:#6b6b6b; margin-bottom:8px;">自由自在</div>
     <div style="font-family:'Noto Serif TC',serif; font-size:24px; font-weight:700; margin-bottom:4px;">制式作業台</div>
-    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v89</div>
+    <div style="font-size:12px; color:#9a9a9a; margin-bottom:32px; letter-spacing:0.05em;">FF WORKSTATION · v92</div>
     <button id="googleSignInBtn" onclick="signInWithGoogle()" style="width:100%; padding:13px; background:#1a1a1a; color:#fff; border:none; cursor:pointer; font-size:14px; font-family:'Noto Sans TC',sans-serif; letter-spacing:0.05em; display:flex; align-items:center; justify-content:center; gap:10px;">
       <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
       以 Google 帳號登入
@@ -676,7 +676,7 @@
     <div class="sidebar-foot">
       表單設計與流程標準化<br>
       委刊單・零用金請款單・財務報表<br>
-      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v89</span>
+      <span style="display:inline-block; margin-top:6px; padding:2px 8px; border:1px solid #555; font-size:11px; letter-spacing:1px;">版本 v92</span>
       <div id="userInfoBar" style="margin-top:10px; padding-top:10px; border-top:1px solid #3a3a3a; display:none;">
         <div id="userEmail" style="font-size:11px; color:#9a9a9a; word-break:break-all; margin-bottom:6px;"></div>
         <button onclick="signOut()" style="background:transparent; border:1px solid #555; color:#c9c9c9; font-size:11px; padding:3px 10px; cursor:pointer; border-radius:2px; width:100%;">登出</button>
@@ -1546,7 +1546,7 @@
       <section>
         <div class="section-head"><h2>逐年總表</h2><div class="rule"></div></div>
         <div class="table-wrap"><table>
-          <thead><tr><th class="text-col">年度</th><th>帶貨業績 GMV</th><th>FF開票(未稅)</th><th>發票張數</th><th>合作品牌數</th><th>有效抽成率</th></tr></thead>
+          <thead><tr><th class="text-col">年度</th><th>帶貨業績 GMV</th><th>團購發票(未稅)</th><th>真實抽成率</th><th>FF全部開票(未稅)</th><th>合作品牌數</th></tr></thead>
           <tbody id="bolaYearBody"></tbody>
         </table></div>
         <p class="chart-conclusion" id="bolaYearNote" style="margin-top:10px;"></p>
@@ -1573,7 +1573,7 @@
 
 <script>
   // ---------- Nav switching ----------
-const BOLA_GMV = [{"code":"2405-11","name":"購物節 ( KAMOME X 正負零風扇)","item":"團購","gmv":171710,"pct":"15%"},{"code":"2408-8","name":"空氣頸枕","item":"開團","gmv":3880,"pct":"15%"},{"code":"2407-06","name":"蒸烤箱","item":"開團","gmv":518570,"pct":""},{"code":"2409-07","name":"Fibher開團","item":"開團","gmv":58645,"pct":"18%"},{"code":"2408-06","name":"伯尼寢具","item":"團購","gmv":146910,"pct":"20%"},{"code":"2409-09","name":"Beutii風扇","item":"開團","gmv":72778,"pct":"15%"},{"code":"2410-09","name":"行動電源","item":"團購分潤","gmv":7710,"pct":"17%"},{"code":"2411-13","name":"橄欖油","item":"團購分潤","gmv":118372,"pct":"15%"},{"code":"2410-12","name":"壓壓袋","item":"團購分潤","gmv":19546,"pct":"15%"},{"code":"2411-12","name":"韓國真空袋 壓壓袋","item":"團購分潤","gmv":73145,"pct":"15%"},{"code":"2411-10","name":"富果超級投資力課程","item":"影片+分潤","gmv":6300,"pct":"30000＋分潤"},{"code":"2411-14","name":"Style椅墊","item":"團購分潤","gmv":68268,"pct":"15%"},{"code":"2412-07","name":"19 again","item":"團購分潤","gmv":36691,"pct":"15%"},{"code":"2412-09","name":"行動電源","item":"團購分潤","gmv":2970,"pct":"15%"},{"code":"2502-04","name":"雪坊優格","item":"團購分潤","gmv":27210,"pct":"17%"},{"code":"2502-03","name":"錦達 真空袋壓壓袋、stasher","item":"團購分潤","gmv":146798,"pct":"15%"},{"code":"2502-06","name":"FIBHER","item":"團購分潤","gmv":28853,"pct":"18%"},{"code":"2501-01","name":"Beutii 百慕達烤箱","item":"團購分潤","gmv":164380,"pct":"15%"},{"code":"2503-02","name":"雪坊優格","item":"開團分潤","gmv":25651,"pct":"17%"},{"code":"2504-05","name":"浴室躺平貼","item":"分潤","gmv":37500,"pct":"5%"},{"code":"2504-12","name":"壓壓袋新色","item":"開團分潤","gmv":64907,"pct":"20%"},{"code":"2504-09","name":"雪坊優格","item":"開團分潤","gmv":28016,"pct":"17%"},{"code":"2504-14","name":"飲水機/伊萊克斯","item":"開團分潤","gmv":13470,"pct":"15%"},{"code":"2504-16","name":"真空罐","item":"開團分潤","gmv":81209,"pct":"20%"},{"code":"2504-15","name":"小V鍋","item":"開團分潤","gmv":559800,"pct":"15%"},{"code":"2504-13","name":"樂扣杯","item":"開團分潤","gmv":6230,"pct":"20%"},{"code":"2504-17","name":"蒸氣烤麵包機","item":"開團分潤","gmv":219800,"pct":"15%"},{"code":"2504-18","name":"洗碗機","item":"開團分潤","gmv":37900,"pct":"5%"},{"code":"2505-10","name":"雪坊優格","item":"開團分潤","gmv":24102,"pct":"17%"},{"code":"2506-07","name":"雪坊優格","item":"開團分潤","gmv":49576,"pct":"17%"},{"code":"2505-12","name":"氣炸烤箱+unipapa充電器","item":"開團分潤","gmv":23728,"pct":"15%"},{"code":"2506-12","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":148848,"pct":"25%"},{"code":"2507-16","name":"雪坊優格","item":"開團分潤","gmv":41760,"pct":"17%"},{"code":"2506-09","name":"頸枕","item":"開團分潤","gmv":117158,"pct":"15%"},{"code":"2507-17","name":"橄欖油","item":"開團分潤","gmv":196373,"pct":"20%"},{"code":"2507-18","name":"真空罐","item":"開團分潤","gmv":24037,"pct":"20%"},{"code":"2507-19","name":"氣泡水機","item":"開團分潤","gmv":27943,"pct":"15%"},{"code":"2501-01","name":"闕又上課程","item":"開團分潤","gmv":47365,"pct":"20%"},{"code":"2508-09","name":"雪坊優格","item":"開團分潤","gmv":31964,"pct":"17%"},{"code":"2507-21","name":"貝果","item":"開團分潤","gmv":14310,"pct":"18%"},{"code":"2506-15","name":"伯尼寢具","item":"開團分潤","gmv":165240,"pct":"20%"},{"code":"2507-20","name":"sense club 果乾茶包","item":"開團分潤","gmv":4192,"pct":"20%"},{"code":"2507-22","name":"水桶包","item":"開團分潤","gmv":3084,"pct":"20%"},{"code":"2508-12","name":"痘痘膏","item":"開團分潤","gmv":20000,"pct":"25%"},{"code":"2509-06","name":"雪坊優格","item":"開團分潤","gmv":32351,"pct":"17%"},{"code":"2507-08","name":"blueair空氣清淨機","item":"開團","gmv":140435,"pct":"15%"},{"code":"2508-11","name":"Style","item":"影片+開團","gmv":615998,"pct":"15%"},{"code":"2509-04","name":"蒸氣烤麵包機","item":"開團分潤","gmv":143910,"pct":"15%"},{"code":"2509-07","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":47567,"pct":"25%"},{"code":"2510-13","name":"英國JOSEPH JOSEPH","item":"分潤","gmv":80955,"pct":"20%"},{"code":"2510-14","name":"Fibher","item":"團購分潤","gmv":85378,"pct":"18%"},{"code":"2510-11","name":"422氣炸鍋","item":"分潤","gmv":8030,"pct":""},{"code":"2510-15","name":"水桶包","item":"團購分潤","gmv":21554,"pct":""},{"code":"2510-05","name":"除塵蟎","item":"開團分潤","gmv":4576,"pct":"20%"},{"code":"2511-05","name":"壓壓袋","item":"團購分潤","gmv":67247,"pct":""},{"code":"2512-08","name":"Style團購","item":"團購分潤","gmv":234446,"pct":"15%"},{"code":"2512-10","name":"HART TIRAMISU","item":"團購分潤","gmv":22120,"pct":""},{"code":"2512-12","name":"OK drink","item":"團購分潤","gmv":65846,"pct":"25%"},{"code":"2601-10","name":"躺平貼","item":"分潤","gmv":339238,"pct":"5%"},{"code":"2601-12","name":"好學校室內設計課","item":"分潤","gmv":212542,"pct":"15%"},{"code":"2601-16","name":"壓壓袋團購","item":"團購分潤","gmv":29615,"pct":"20%"},{"code":"2601-19","name":"雪鏡","item":"團購分潤","gmv":15470,"pct":"20%"},{"code":"2601-11","name":"除塵蟎","item":"開團分潤","gmv":24180,"pct":"20%/12%"},{"code":"2602-07","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":86652,"pct":"25%"},{"code":"2604-04","name":"塑身衣","item":"置入分潤","gmv":839450,"pct":"10%"},{"code":"2603-02","name":"小V鍋最終團","item":"開團分潤","gmv":952492,"pct":"15%"},{"code":"2601-21","name":"伯尼寢具","item":"團購分潤","gmv":41360,"pct":"20%"},{"code":"2604-12","name":"購物節ANKOMN真空罐","item":"團購分潤","gmv":83403,"pct":"20%"},{"code":"2605-09","name":"FIBHER","item":"團購分潤","gmv":77290,"pct":"18%"},{"code":"2605-07","name":"422氣炸鍋生日慶","item":"團購","gmv":11524,"pct":"主機15% 配件8%"},{"code":"2604-11","name":"購物節克立淨廚餘機","item":"團購分潤","gmv":102400,"pct":"15%"},{"code":"2604-10","name":"購物節STASHER&氣泡水機","item":"團購分潤","gmv":10860,"pct":"15%"},{"code":"2606-03","name":"壓壓袋團購","item":"團購分潤","gmv":38923,"pct":"20%"},{"code":"2606-04","name":"flower塑身衣","item":"置入分潤","gmv":664800,"pct":"10%"},{"code":"2607-03","name":"痘痘膏","item":"團購分潤","gmv":18740,"pct":"25%"},{"code":"2608-04","name":"聖塔麗塔橄欖油","item":"團購分潤","gmv":540640,"pct":"20%"},{"code":"2610-08","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":49775,"pct":"25%"},{"code":"2609-04","name":"KAMOME 海鷗 極靜音風扇","item":"團購分潤","gmv":27450,"pct":"20%"},{"code":"2606-05","name":"magimix 食物處理機","item":"團購分潤","gmv":25600,"pct":"18%"},{"code":"2610-09","name":"flower塑身衣","item":"置入分潤","gmv":1298700,"pct":"10%"},{"code":"2611-06","name":"flower塑身衣","item":"置入","gmv":1298700,"pct":"10%","dup":true}];
+const BOLA_GMV = [{"code":"2405-11","name":"購物節 ( KAMOME X 正負零風扇)","item":"團購","gmv":171710,"pct":"15%","untax":24539},{"code":"2408-8","name":"空氣頸枕","item":"開團","gmv":3880,"pct":"15%","untax":554},{"code":"2407-06","name":"蒸烤箱","item":"開團","gmv":518570,"pct":"","untax":74082},{"code":"2409-07","name":"Fibher開團","item":"開團","gmv":58645,"pct":"18%","untax":10053},{"code":"2408-06","name":"伯尼寢具","item":"團購","gmv":146910,"pct":"20%","untax":27983},{"code":"2409-09","name":"Beutii風扇","item":"開團","gmv":72778,"pct":"15%","untax":10397},{"code":"2410-09","name":"行動電源","item":"團購分潤","gmv":7710,"pct":"17%","untax":1237},{"code":"2411-13","name":"橄欖油","item":"團購分潤","gmv":118372,"pct":"15%","untax":30256},{"code":"2410-12","name":"壓壓袋","item":"團購分潤","gmv":19546,"pct":"15%","untax":2792},{"code":"2411-12","name":"韓國真空袋 壓壓袋","item":"團購分潤","gmv":73145,"pct":"15%","untax":10450},{"code":"2411-10","name":"富果超級投資力課程","item":"影片+分潤","gmv":6300,"pct":"30000＋分潤","untax":30476},{"code":"2411-14","name":"Style椅墊","item":"團購分潤","gmv":68268,"pct":"15%","untax":9752},{"code":"2412-07","name":"19 again","item":"團購分潤","gmv":36691,"pct":"15%","untax":5242},{"code":"2412-09","name":"行動電源","item":"團購分潤","gmv":2970,"pct":"15%","untax":425},{"code":"2502-04","name":"雪坊優格","item":"團購分潤","gmv":27210,"pct":"17%","untax":4406},{"code":"2502-03","name":"錦達 真空袋壓壓袋、stasher","item":"團購分潤","gmv":146798,"pct":"15%","untax":24870},{"code":"2502-06","name":"FIBHER","item":"團購分潤","gmv":28853,"pct":"18%","untax":18352},{"code":"2501-01","name":"Beutii 百慕達烤箱","item":"團購分潤","gmv":164380,"pct":"15%","untax":23483},{"code":"2503-02","name":"雪坊優格","item":"開團分潤","gmv":25651,"pct":"17%","untax":4153},{"code":"2504-05","name":"浴室躺平貼","item":"分潤","gmv":37500,"pct":"5%","untax":1701},{"code":"2504-12","name":"壓壓袋新色","item":"開團分潤","gmv":64907,"pct":"20%","untax":12363},{"code":"2504-09","name":"雪坊優格","item":"開團分潤","gmv":28016,"pct":"17%","untax":4536},{"code":"2504-14","name":"飲水機/伊萊克斯","item":"開團分潤","gmv":13470,"pct":"15%","untax":19245},{"code":"2504-16","name":"真空罐","item":"開團分潤","gmv":81209,"pct":"20%","untax":14985},{"code":"2504-15","name":"小V鍋","item":"開團分潤","gmv":559800,"pct":"15%","untax":79971},{"code":"2504-13","name":"樂扣杯","item":"開團分潤","gmv":6230,"pct":"20%","untax":1973},{"code":"2504-17","name":"蒸氣烤麵包機","item":"開團分潤","gmv":219800,"pct":"15%","untax":31400},{"code":"2504-18","name":"洗碗機","item":"開團分潤","gmv":37900,"pct":"5%","untax":1805},{"code":"2505-10","name":"雪坊優格","item":"開團分潤","gmv":24102,"pct":"17%","untax":3902},{"code":"2506-07","name":"雪坊優格","item":"開團分潤","gmv":49576,"pct":"17%","untax":8027},{"code":"2505-12","name":"氣炸烤箱+unipapa充電器","item":"開團分潤","gmv":23728,"pct":"15%","untax":8773},{"code":"2506-12","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":148848,"pct":"25%","untax":35440},{"code":"2507-16","name":"雪坊優格","item":"開團分潤","gmv":41760,"pct":"17%","untax":6761},{"code":"2506-09","name":"頸枕","item":"開團分潤","gmv":117158,"pct":"15%","untax":16737},{"code":"2507-17","name":"橄欖油","item":"開團分潤","gmv":196373,"pct":"20%","untax":37405},{"code":"2507-18","name":"真空罐","item":"開團分潤","gmv":24037,"pct":"20%","untax":4569},{"code":"2507-19","name":"氣泡水機","item":"開團分潤","gmv":27943,"pct":"15%","untax":3977},{"code":"2501-01","name":"闕又上課程","item":"開團分潤","gmv":47365,"pct":"20%","untax":9022},{"code":"2508-09","name":"雪坊優格","item":"開團分潤","gmv":31964,"pct":"17%","untax":5175},{"code":"2507-21","name":"貝果","item":"開團分潤","gmv":14310,"pct":"18%","untax":2459},{"code":"2506-15","name":"伯尼寢具","item":"開團分潤","gmv":165240,"pct":"20%","untax":31474},{"code":"2507-20","name":"sense club 果乾茶包","item":"開團分潤","gmv":4192,"pct":"20%","untax":776},{"code":"2507-22","name":"水桶包","item":"開團分潤","gmv":3084,"pct":"20%","untax":588},{"code":"2508-12","name":"痘痘膏","item":"開團分潤","gmv":20000,"pct":"25%","untax":19048},{"code":"2509-06","name":"雪坊優格","item":"開團分潤","gmv":32351,"pct":"17%","untax":5238},{"code":"2507-08","name":"blueair空氣清淨機","item":"開團","gmv":140435,"pct":"15%","untax":20062},{"code":"2508-11","name":"Style","item":"影片+開團","gmv":615998,"pct":"15%","untax":122531},{"code":"2509-04","name":"蒸氣烤麵包機","item":"開團分潤","gmv":143910,"pct":"15%","untax":20559},{"code":"2509-07","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":47567,"pct":"25%","untax":11326},{"code":"2510-13","name":"英國JOSEPH JOSEPH","item":"分潤","gmv":80955,"pct":"20%","untax":11522},{"code":"2510-14","name":"Fibher","item":"團購分潤","gmv":85378,"pct":"18%","untax":14636},{"code":"2510-11","name":"422氣炸鍋","item":"分潤","gmv":8030,"pct":"","untax":1011},{"code":"2510-15","name":"水桶包","item":"團購分潤","gmv":21554,"pct":"","untax":4106},{"code":"2510-05","name":"除塵蟎","item":"開團分潤","gmv":4576,"pct":"20%","untax":871},{"code":"2511-05","name":"壓壓袋","item":"團購分潤","gmv":67247,"pct":"","untax":12809},{"code":"2512-08","name":"Style團購","item":"團購分潤","gmv":234446,"pct":"15%","untax":37348},{"code":"2512-10","name":"HART TIRAMISU","item":"團購分潤","gmv":22120,"pct":"","untax":3160},{"code":"2512-12","name":"OK drink","item":"團購分潤","gmv":65846,"pct":"25%","untax":15678},{"code":"2601-10","name":"躺平貼","item":"分潤","gmv":339238,"pct":"5%","untax":16154},{"code":"2601-12","name":"好學校室內設計課","item":"分潤","gmv":212542,"pct":"15%","untax":30363},{"code":"2601-16","name":"壓壓袋團購","item":"團購分潤","gmv":29615,"pct":"20%","untax":5584},{"code":"2601-19","name":"雪鏡","item":"團購分潤","gmv":15470,"pct":"20%","untax":2949},{"code":"2601-11","name":"除塵蟎","item":"開團分潤","gmv":24180,"pct":"20%/12%","untax":3333},{"code":"2602-07","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":86652,"pct":"25%","untax":20631},{"code":"2604-04","name":"塑身衣","item":"置入分潤","gmv":839450,"pct":"10%","untax":79948},{"code":"2603-02","name":"小V鍋最終團","item":"開團分潤","gmv":952492,"pct":"15%","untax":136070},{"code":"2601-21","name":"伯尼寢具","item":"團購分潤","gmv":41360,"pct":"20%","untax":7878},{"code":"2604-12","name":"購物節ANKOMN真空罐","item":"團購分潤","gmv":83403,"pct":"20%","untax":29492},{"code":"2605-09","name":"FIBHER","item":"團購分潤","gmv":77290,"pct":"18%","untax":13344},{"code":"2605-07","name":"422氣炸鍋生日慶","item":"團購","gmv":11524,"pct":"主機15% 配件8%","untax":1695},{"code":"2604-11","name":"購物節克立淨廚餘機","item":"團購分潤","gmv":102400,"pct":"15%","untax":14629},{"code":"2604-10","name":"購物節STASHER&氣泡水機","item":"團購分潤","gmv":10860,"pct":"15%","untax":3060},{"code":"2606-03","name":"壓壓袋團購","item":"團購分潤","gmv":38923,"pct":"20%","untax":7414},{"code":"2606-04","name":"flower塑身衣","item":"置入分潤","gmv":664800,"pct":"10%","untax":63314},{"code":"2607-03","name":"痘痘膏","item":"團購分潤","gmv":18740,"pct":"25%","untax":4462},{"code":"2608-04","name":"聖塔麗塔橄欖油","item":"團購分潤","gmv":540640,"pct":"20%","untax":102979},{"code":"2610-08","name":"日日生醫ok/qq drink","item":"開團分潤","gmv":49775,"pct":"25%","untax":11851},{"code":"2609-04","name":"KAMOME 海鷗 極靜音風扇","item":"團購分潤","gmv":27450,"pct":"20%","untax":5229},{"code":"2606-05","name":"magimix 食物處理機","item":"團購分潤","gmv":25600,"pct":"18%","untax":4389},{"code":"2610-09","name":"flower塑身衣","item":"置入分潤","gmv":1298700,"pct":"10%","untax":123686},{"code":"2611-06","name":"flower塑身衣","item":"置入","gmv":1298700,"pct":"10%","untax":25000,"dup":true}];
 
   // ===== v89 冰蹦拉成長分析 =====
   // GMV（帶貨業績）只存在對帳表，作業台算不出來，故以 BOLA_GMV 單獨登錄。
@@ -1596,47 +1596,55 @@ const BOLA_GMV = [{"code":"2405-11","name":"購物節 ( KAMOME X 正負零風扇
       });
 
       // 逐年表
+      years.forEach(y=>{
+        // 真實抽成率＝「同一批團購案的發票未稅」÷「該批 GMV」，分子分母同範圍。
+        stat[y].gmvUntax = BOLA_GMV.filter(g=>bolaYear(g.code)===y).reduce((s,g)=>s+(g.untax||0),0);
+      });
       document.getElementById('bolaYearBody').innerHTML = years.map(y=>{
         const d = stat[y];
-        const rate = d.gmv>0 ? (d.untax/d.gmv*100) : null;
-        return '<tr><td class="text-col">'+y+'年</td>'
+        const rate = d.gmv>0 ? (d.gmvUntax/d.gmv*100) : null;
+        const inc = (y===2024) ? ' <span style="color:var(--ash); font-size:11px;">基期不完整</span>' : '';
+        return '<tr><td class="text-col">'+y+'年'+inc+'</td>'
           + '<td class="readonly">'+(d.gmv?F(d.gmv):'－')+'</td>'
+          + '<td class="readonly">'+F(d.gmvUntax)+'</td>'
+          + '<td class="readonly"'+(rate!=null&&rate<15?' style="font-weight:600;"':'')+'>'+(rate!=null? rate.toFixed(1)+'%':'－')+'</td>'
           + '<td class="readonly">'+F(d.untax)+'</td>'
-          + '<td class="readonly">'+d.n+'</td>'
-          + '<td class="readonly">'+d.brands+'</td>'
-          + '<td class="readonly">'+(rate!=null? rate.toFixed(1)+'%':'－')+'</td></tr>';
+          + '<td class="readonly">'+d.brands+'</td></tr>';
       }).join('');
 
       // 統計卡
-      const g24=stat[2024].gmv, g26=stat[2026].gmv, u24=stat[2024].untax, u26=stat[2026].untax;
+      const g25=stat[2025].gmv, g26=stat[2026].gmv;
+      const q25=stat[2025].gmvUntax, q26=stat[2026].gmvUntax;
+      const r25=g25? q25/g25*100 : null, r26=g26? q26/g26*100 : null;
+      const lost = (r25!=null && g26) ? (g26*r25/100 - q26) : null;
       document.getElementById('bolaStat').innerHTML =
-        '<div class="stat-card"><div class="stat-label">2026 帶貨業績</div><div class="stat-value">'+F(g26)+'</div><div class="stat-sub">GMV，含稅售價</div></div>'
-      + '<div class="stat-card"><div class="stat-label">GMV 兩年成長</div><div class="stat-value">'+(g24? '×'+(g26/g24).toFixed(1) : '－')+'</div><div class="stat-sub">2024 → 2026</div></div>'
-      + '<div class="stat-card"><div class="stat-label">FF開票 兩年成長</div><div class="stat-value">'+(u24? '×'+(u26/u24).toFixed(1) : '－')+'</div><div class="stat-sub">未稅</div></div>'
-      + '<div class="stat-card"><div class="stat-label">2026 有效抽成率</div><div class="stat-value">'+(g26? (u26/g26*100).toFixed(1)+'%':'－')+'</div><div class="stat-sub">FF開票 ÷ GMV</div></div>';
+        '<div class="stat-card"><div class="stat-label">2026 帶貨業績</div><div class="stat-value">'+F(g26)+'</div><div class="stat-sub">GMV，粉絲實際買走的金額</div></div>'
+      + '<div class="stat-card"><div class="stat-label">GMV 年成長</div><div class="stat-value">'+(g25? '+'+((g26/g25-1)*100).toFixed(0)+'%' : '－')+'</div><div class="stat-sub">2025 → 2026</div></div>'
+      + '<div class="stat-card"><div class="stat-label">真實抽成率</div><div class="stat-value">'+(r26!=null? r26.toFixed(1)+'%':'－')+'</div><div class="stat-sub">2025 為 '+(r25!=null?r25.toFixed(1)+'%':'－')+'</div></div>'
+      + '<div class="stat-card"><div class="stat-label">抽成稀釋的代價</div><div class="stat-value">'+(lost!=null? F(lost):'－')+'</div><div class="stat-sub">2026 若維持 '+(r25!=null?r25.toFixed(1)+'%':'－')+' 應多收</div></div>';
 
       // 結論
-      const r24 = g24? u24/g24*100 : null, r26 = g26? u26/g26*100 : null;
       let conc = '結論：';
-      if(g24 && g26 && r24!=null && r26!=null){
-        conc += '帶貨業績兩年成長 '+(g26/g24).toFixed(1)+' 倍（'+F(g24)+' → '+F(g26)+'），'
-             + '但 FF 開票只成長 '+(u26/u24).toFixed(1)+' 倍，'
-             + '有效抽成率從 '+r24.toFixed(1)+'% 降到 '+r26.toFixed(1)+'%'
-             + (r26<r24 ? '——賣得更多，抽成比例被稀釋（大案分潤%較低）。' : '。');
+      if(r25!=null && r26!=null){
+        conc += '帶貨業績 2025→2026 成長 '+((g26/g25-1)*100).toFixed(0)+'%（'+F(g25)+' → '+F(g26)+'），'
+             + '但團購發票幾乎沒增加（'+F(q25)+' → '+F(q26)+'），'
+             + '真實抽成率從 '+r25.toFixed(1)+'% 掉到 '+r26.toFixed(1)+'%。'
+             + (lost!=null && lost>0 ? ' 若維持 '+r25.toFixed(1)+'%，2026 應可多收 '+F(lost)+'——談約時可用此要求大案分潤%上調。' : '');
       } else conc += '資料不足。';
       document.getElementById('bolaConclusion').textContent = conc;
       document.getElementById('bolaBasis').textContent =
-        '時間基準：GMV 依「Blaire 發票」對帳表登錄（' + BOLA_GMV.filter(g=>!g.dup).length + ' 筆有業績紀錄的團購案）；'
-        + 'FF開票取自作業台專案表，依專案編號歸年。GMV 僅涵蓋有回報業績的案子，非全部合作。';
+        '口徑：真實抽成率＝同一批團購案的發票未稅 ÷ 該批 GMV（分子分母同範圍）。'
+        + 'GMV 依「Blaire 發票」對帳表登錄（' + BOLA_GMV.filter(g=>!g.dup).length + ' 筆有回報業績的案子），非全部合作。'
+        + '2024 為合作首年、部分成績未經公司，基期不完整，成長率一律以 2025 為基準。';
 
       // 長條圖（灰階 + 低飽和重點色）
       const maxG = Math.max(...years.map(y=>stat[y].gmv), 1);
       document.getElementById('bolaGmvChart').innerHTML = years.map(y=>{
         const d=stat[y], w=(d.gmv/maxG*100).toFixed(1);
-        const rate = d.gmv? (d.untax/d.gmv*100).toFixed(1)+'%' : '－';
+        const rate = d.gmv? (d.gmvUntax/d.gmv*100).toFixed(1)+'%' : '－';
         return '<div style="margin-bottom:14px;">'
           + '<div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">'
-          +   '<span>'+y+'年</span><span style="color:var(--ash);">GMV '+F(d.gmv)+'　｜　有效抽成 '+rate+'</span></div>'
+          +   '<span>'+y+'年'+(y===2024?'（基期不完整）':'')+'</span><span style="color:var(--ash);">GMV '+F(d.gmv)+'　｜　真實抽成 '+rate+'</span></div>'
           + '<div style="background:#ECEAE6; height:22px; position:relative;">'
           +   '<div style="background:#6B7F8A; height:100%; width:'+w+'%;"></div></div></div>';
       }).join('');
@@ -4416,22 +4424,26 @@ function ytFigureFor(ip, month){
   async function syncIcebonPayouts(){
     try{
       if(!_currentUser) return { skipped:'未登入' };
-      const rows = (projectRegistry||[])
+      // v90：同一專案編號可能拆成多張發票（每張發票獨立一列）。
+      // 表以 code 為主鍵，故先依編號合併，否則 upsert 會因同鍵重複而整批失敗。
+      const agg = {};
+      (projectRegistry||[])
         .filter(p => p.ip === '冰蹦拉'
                   && /^26\d\d-/.test(p.code || '')
                   && !(p.status || '').includes('流產'))
         .map(p => ({ p, r: calcProjRow('冰蹦拉', p) }))
         .filter(x => x.r && x.r.share > 0)
-        .map(({ p, r }) => ({
-          code:         p.code,
-          name:         p.name || '',
-          invoice_incl: Math.round(fullUntaxed(p) * 1.05),
-          share_incl:   Math.round(r.share * 1.05),
-          client_paid:  !!(p.paid1 && (!p.amount2 || p.paid2)),
-          settled:      !!isSettled(p),
-          status:       p.status || '',
-          updated_at:   new Date().toISOString()
-        }));
+        .forEach(({ p, r }) => {
+          const k = p.code;
+          const a = agg[k] || (agg[k] = { code:k, name:p.name||'', invoice_incl:0,
+                                          share_incl:0, client_paid:true, settled:true, status:'' });
+          a.invoice_incl += Math.round(fullUntaxed(p) * 1.05);
+          a.share_incl   += Math.round(r.share * 1.05);
+          a.client_paid   = a.client_paid && !!(p.paid1 && (!p.amount2 || p.paid2)); // 全部收齊才算已付
+          a.settled       = a.settled && !!isSettled(p);                              // 全部撥完才算已撥
+          if(!a.status || (p.status||'').includes('執行')) a.status = p.status || '';
+        });
+      const rows = Object.values(agg).map(a => ({ ...a, updated_at: new Date().toISOString() }));
       if(rows.length){
         const { error } = await _sb.from('ff_icebon_payouts').upsert(rows, { onConflict:'code' });
         if(error){ console.error('[icebon] upsert 失敗', error.message); return { error:error.message }; }
@@ -6303,9 +6315,20 @@ function initRangeQuery(){
       const validProjects = projectRegistry.filter(p=>p.status!=='未執行(流產)');
       const projTotalForYear = (y)=> validProjects.filter(p=>getProjectYear(p)===y)
         .reduce((s,p)=> s + (p.amount1||0) + (p.paymentMethod==='訂金+尾款' ? (p.amount2||0):0), 0);
+      // v92：YT 營收單一來源。YT_FB_HISTORY 是歷史定稿（＝顯示USD×匯率，含稅、未扣手續費），
+      // 一律不改；它沒有的月份，自動從 ytCompany 補，避免總覽停在最後一次手動更新的月份。
+      // （2026-12-23 發現總覽停在2026年6月，7–11月共1,519,969含稅未計入。）
+      const _ytFbMonths = new Set(YT_FB_HISTORY.map(r=>r.month));
       const ytFbForYear = (y)=>{
         let yt=0, fb=0;
         YT_FB_HISTORY.forEach(r=>{ if(parseMonthStr(r.month).year===y){ yt+=r.y; fb+=r.fb; } });
+        (typeof ytCompany!=='undefined' ? ytCompany : []).forEach(c=>{
+          if(!c || _ytFbMonths.has(c.month)) return;
+          let mp; try{ mp = parseMonthStr(c.month); }catch(e){ return; }
+          if(!mp || mp.year!==y) return;
+          const usd = (c.display!=null && !isNaN(c.display)) ? c.display : (c.actual||0);
+          yt += usd * (c.rate||0);
+        });
         return {yt, fb};
       };
 
